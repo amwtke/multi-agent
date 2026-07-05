@@ -8,13 +8,16 @@
 
 ```bash
 git clone git@github.com:amwtke/multi-agent.git
-ln -s "$(pwd)/multi-agent/skills/agent-team" ~/.claude/skills/agent-team
-# 或不想跟随仓库更新则复制:cp -r multi-agent/skills/agent-team ~/.claude/skills/
+cd multi-agent && ./install.sh    # symlink 安装,跟随仓库更新
+# ./install.sh --copy             # 复制安装,冻结快照
+# ./install.sh --uninstall        # 卸载
 ```
 
 ## 使用
 
-在任意项目里对 Claude Code 说清目标并表达"用多个 agent 协同做出来",skill 会自动触发;也可显式要求使用 agent-team。之后的流程全自动:
+在任意项目里对 Claude Code 说清目标并表达"用多个 agent 协同做出来",skill 会自动触发;也可显式要求使用 agent-team。
+
+开工前有且只有一道人工检查点——**开工确认闸**:确认需求边界、禁改清单(不许动什么)、技术栈、验收口径,确认后全程不再打扰(在指令里说"免确认直接开工"可跳过,缺口由 BA 假设台账留痕)。之后的流程全自动:
 
 ```
 BA 拆 story+AC+波次排期 → TL 定架构/冻结契约/spec 拆任务
