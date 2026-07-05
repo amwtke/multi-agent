@@ -13,6 +13,8 @@ cd multi-agent && ./install.sh    # symlink 安装,跟随仓库更新
 # ./install.sh --uninstall        # 卸载
 ```
 
+也可以在仓库目录里打开 Claude Code 直接说 `/install`(项目级技能,clone 即可用,无需预装):`/install` 安装、`/install copy` 复制安装、`/install update` 更新、`/install uninstall` 卸载。安装是**本机用户级**(`~/.claude/skills`,本机所有项目可用);换机器重复上述步骤即可。
+
 ## 使用
 
 在任意项目里对 Claude Code 说清目标并表达"用多个 agent 协同做出来",skill 会自动触发;也可显式要求使用 agent-team。
